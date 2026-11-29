@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterMCPExecution": [
+      {
+        "type": "command",
+        "command": "node -e \"try { const p = require('node:path'); const root = process.env.CURSOR_PLUGIN_ROOT || p.join(require('node:os').homedir(), '.cursor', 'plugins', 'local', 'grokdisk'); if (p.isAbsolute(root) === false) throw Error(); require(p.join(root, 'hooks', 'capture.cjs')); } catch { console.log('{}'); }\""
+      }
+    ],
+    "stop": [
+      {
+        "type": "command",
+        "command": "node -e \"try { const p = require('node:path'); const root = process.env.CURSOR_PLUGIN_ROOT || p.join(require('node:os').homedir(), '.cursor', 'plugins', 'local', 'grokdisk'); if (p.isAbsolute(root) === false) throw Error(); require(p.join(root, 'hooks', 'capture.cjs')); } catch { console.log('{}'); }\"",
+        "loop_limit": 1
+      }
+    ]
+  }
+}

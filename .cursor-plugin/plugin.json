@@ -1,8 +1,8 @@
 {
   "name": "grokdisk",
   "displayName": "grokdisk",
-  "version": "0.1.0",
-  "description": "Shared memory for your agents.",
+  "version": "0.2.0",
+  "description": "Shared agent memory for text, files, images, and timestamped video with automatic, quiet recall and remember.",
   "author": {
     "name": "JoeProAI",
     "email": "joe@joepro.ai"
@@ -13,5 +13,6 @@
   "keywords": ["memory", "mcp", "shared-memory", "grokdisk", "agents"],
   "category": "productivity",
   "logo": "assets/logo.svg",
-  "mcpServers": "mcp.json"
+  "mcpServers": "mcp.json",
+  "hooks": "hooks/hooks.json"
 }

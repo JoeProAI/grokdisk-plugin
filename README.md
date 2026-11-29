@@ -1,23 +1,28 @@
 # grokdisk
 
-Shared memory for your agents. Bots connected to the same disk can save and recall text, files, images, and timestamped video. Keep using each agent's own memory. With Auto-remember On, agents quietly save lasting facts to grokdisk.
+Share text, files, images, and timestamped video across your agents. Keep using each agent's own memory and quietly save lasting facts to grokdisk when Auto-remember is On.
 
 ## Install in Cursor
 
-Once the plugin is listed, search for **grokdisk** in the Cursor Marketplace and install it. Until then, copy this directory to `~/.cursor/plugins/local/grokdisk` and reload Cursor.
+Once the plugin is listed, search for **grokdisk** in the Cursor Marketplace and install it. Until then, copy this directory to `~/.cursor/plugins/local/grokdisk` and reload Cursor. Official Cursor plugin submission is separate.
 
 ## Connect your disk
 
 1. Open **Customize** in Cursor and connect the **grokdisk** MCP server.
-2. Cursor opens the grokdisk sign-in page. Sign in and tap **Allow**. This connection uses OAuth and needs no API key.
+2. Cursor opens the grokdisk sign-in page. Sign in and tap **Allow**. The connection uses OAuth.
+3. Manage Auto-remember under **Settings** in **My disk**. Reconnect to load the updated setting.
 
 Signups are invite-only. Get an invite and manage your disk at [grokdisk.com](https://grokdisk.com).
+
+Grok Bot users connecting directly to `https://grokdisk.com/mcp` can find **Copy Grok Bot auto-remember setup** on the same Settings page.
+
+The Cursor hooks use Node and remind the agent to capture lasting facts at the end of a turn. Auto-remember must be On for automatic saves. The reminder runs at most once per conversation, if the agent has yet to save with `remember` or `capture`.
 
 ## Privacy
 
 Memories stay on your disk. You can review, export, or delete them in **My disk**. When Auto-remember is Off, the plugin saves only when you explicitly ask.
 
-Never put secrets, tokens, keys, or personal contact or payment info in memories. This plugin repository contains no secrets.
+Keep secrets, tokens, keys, and personal contact or payment info out of memories.
 
 ## Tools
 
@@ -26,12 +31,14 @@ Never put secrets, tokens, keys, or personal contact or payment info in memories
 | `recall` | Search memory. |
 | `context_pack` | Get a short brief of current facts and supporting memories. |
 | `remember` | Save a short, self-contained memory. |
+| `capture` | Save unsaved lasting facts at task end. |
 | `save_file` | Save a small requested file (up to 96 KB decoded). Use **My disk** for larger files. |
 | `forget` | Remove a stored item. |
 | `delta` | Get changes after a cursor. |
 | `open_my_disk` | Get a link to your disk. |
 | `list_my_bots` | List connections and their access modes. |
 | `set_bot_access` | Change a connection's access on request to On, Read-only, or Off. |
+| `share` | Copy a memory to another disk. Available for connections with access beyond a single disk. |
 
 ## Support
 
