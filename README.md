@@ -20,7 +20,7 @@ The Cursor hooks use Node and remind the agent to capture lasting facts at the e
 
 ## Privacy
 
-Memories stay on your disk. You can review, export, or delete them in **My disk**. When Auto-remember is Off, the plugin saves only when you explicitly ask.
+Memories stay on your disk. In **My disk**, you can review and forget memories, download files, and download a 7-day activity CSV. An authorized client with the backup scope can export live content with `GET /v1/export`. When Auto-remember is Off, the plugin saves only when you explicitly ask.
 
 Keep secrets, tokens, keys, and personal contact or payment info out of memories.
 
