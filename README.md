@@ -35,7 +35,7 @@ Never put secrets, tokens, keys, or personal contact or payment info in memories
 
 ## Support
 
-[grokdisk.com](https://grokdisk.com)
+[grokdisk.com](https://grokdisk.com) · [Docs](https://docs.grokdisk.com) · [Privacy](https://grokdisk.com/privacy) · [Terms](https://grokdisk.com/terms)
 
 ## License
 
