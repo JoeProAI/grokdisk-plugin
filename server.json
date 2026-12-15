@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.JoeProAI/grokdisk",
+  "title": "GrokDisk",
+  "description": "Share project decisions, verified fixes and context between authorized agents on one disk.",
+  "repository": {
+    "url": "https://github.com/JoeProAI/grokdisk-plugin",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grokdisk.com/mcp"
+    }
+  ]
+}

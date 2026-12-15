@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "grokdisk": {
+      "type": "http",
+      "url": "https://grokdisk.com/mcp"
+    }
+  }
+}
+
