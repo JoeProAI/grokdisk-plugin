@@ -6,6 +6,12 @@ Save a decision in Cursor. Recall it from Codex or Claude Code in a fresh conver
 
 An invite request opens an email draft. Include only the client you use. Never post your invite, keys or private work in a GitHub issue.
 
+## Agent discovery
+
+[Agent guide](llms.txt) · [Remote MCP registry metadata](server.json)
+
+Clients can discover the OAuth connection through the hosted endpoint. A person approves each connection. This repository does not install anything in the background.
+
 ## Connect one client
 
 Choose one method per client. Direct MCP connects to the hosted service. The Codex and Claude plugins also include a handoff skill. Cursor has its own optional hooks. These are repository installs, separate from official directory listings.
