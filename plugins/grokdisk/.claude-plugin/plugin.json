@@ -1,0 +1,10 @@
+{
+  "name": "grokdisk",
+  "version": "0.1.0",
+  "description": "Recall a project decision from another connected agent. Requires a GrokDisk account or invite.",
+  "author": {
+    "name": "JoeProAI"
+  },
+  "homepage": "https://grokdisk.com",
+  "license": "MIT"
+}

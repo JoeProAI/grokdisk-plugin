@@ -1,0 +1,13 @@
+{
+  "name": "joepro",
+  "owner": {
+    "name": "JoeProAI"
+  },
+  "plugins": [
+    {
+      "name": "grokdisk",
+      "source": "./plugins/grokdisk",
+      "description": "Bring a project decision into your next agent session."
+    }
+  ]
+}

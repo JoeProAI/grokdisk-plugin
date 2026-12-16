@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Connect your agents · GrokDisk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:32px 6vw 70px;max-width:1000px;background:#18191d;color:#f2f4fa;font:17px/1.5 system-ui}
+header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #52535b;padding-bottom:18px}b{font-size:24px}a{color:#ff9774}h1{font:normal clamp(42px,7vw,82px)/1.01 Georgia,serif;letter-spacing:-.045em;margin:42px 0 22px}h2{font-size:24px;margin:30px 0 12px}p{max-width:62ch;color:#c9cad4}button,select,input{font:inherit;border:1px solid #686974;padding:10px 15px;border-radius:7px;background:#22232a;color:white;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#ff9774}button.primary{background:#ff8158;color:#171819;border:none;font-weight:bold}article{padding:18px 0;border-top:1px solid #51535a}pre{background:#252730;white-space:pre-wrap;overflow-wrap:anywhere;padding:17px;border-left:4px solid #ff8158;font:15px/1.55 monospace;user-select:all}small,output{display:block;color:#ffa586;margin:12px 0}input{width:220px}label{display:block;margin:12px 0}footer{margin-top:32px;color:#c5c9d6;font-size:14px}
+</style></head>
+<body><header><b>◉ GrokDisk</b><a href="https://grokdisk.com/me">My disk ↗</a></header>
+<h1>Save it in one agent.<br>Find it in another.</h1>
+<p>You need a GrokDisk account or an invite. New here? <a href="mailto:joe@joepro.ai?subject=GrokDisk%20invite%20request&body=Please%20send%20me%20a%20GrokDisk%20invite.%20I%20use%20">Request an invite by email</a>. Tell us which agent you use. Keep keys and project details out of the email.</p>
+<h2>1 &nbsp; Connect both agents</h2>
+<label>Choose a client &nbsp; <select id="client"><option>Codex CLI</option><option>Cursor</option><option>Claude Code</option><option>VS Code</option></select></label>
+<p id="guide"></p><pre id="setup"></pre><nav><button data-copy="setup">Copy setup</button><a id="vscode" hidden href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522grokdisk%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgrokdisk.com%252Fmcp%2522%257D">Review in VS Code ↗</a></nav>
+<p>Review the address and sign in through your browser. Choose the same disk in both clients. If already connected, skip setup.</p>
+<h2>2 &nbsp; Test a handoff</h2>
+<p>These prompts use a random label and value. Only the first agent sees the value. The test saves one item on your disk when you send the first prompt.</p>
+<article><strong>First agent</strong><pre id="save"></pre><button data-copy="save">Copy save prompt</button></article>
+<article><strong>Second agent · fresh conversation</strong><pre id="recall"></pre><button data-copy="recall">Copy recall prompt</button></article>
+<article><label for="answer">Enter only the eight characters the second agent returned</label>
+<input id="answer" maxlength="8" autocomplete="off" spellcheck="false"> <button id="check" class="primary">Compare</button>
+<output id="result" aria-live="polite"></output><button id="reset">New check</button></article>
+<p>Check the actual tool response in each client. Review and remove the test item in <a href="https://grokdisk.com/me">My disk</a>. If nothing returns, check the disk, write access and sign in.</p>
+<footer>This page compares text locally. It cannot inspect your account or certify a save. Refreshing resets the comparison. No telemetry. <a href="https://grokdisk.com/privacy">Privacy</a></footer>
+<script>
+const el=id=>document.getElementById(id),url='https://grokdisk.com/mcp'
+const config=name=>JSON.stringify({[name]:{grokdisk:{type:'http',url}}},null,2)
+const options=[
+ ['Run in a terminal. Skip the second command if sign in completed during setup.','codex mcp add grokdisk --url '+url+'\ncodex mcp login grokdisk'],
+ ['Merge the grokdisk entry into Cursor MCP settings. Preserve other servers. Open the server and connect.',config('mcpServers')],
+ ['Run in your project directory. Then use /mcp in Claude Code to sign in.','claude mcp add --transport http grokdisk '+url],
+ ['Use the review link below or merge this into your MCP settings. Keep any other servers.',config('servers')]
+]
+function choose(){
+ const i=el('client').selectedIndex
+ el('guide').textContent=options[i][0];el('setup').textContent=options[i][1];el('vscode').hidden=i!==3
+}
+let expected
+function random(){return Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function fresh(){
+ const name='GrokDisk check '+random()
+ expected=random()
+ el('save').textContent='Use GrokDisk remember to save just this connection check with source "User requested connection check": '+name+' = '+expected+'. Report whether the tool succeeded.'
+ el('recall').textContent='Use GrokDisk recall to search for "'+name+'". Return only its eight character value if found. If missing or unavailable, say so. Do not guess or save anything.'
+ el('answer').value='';el('result').textContent=''
+}
+el('client').onchange=choose;el('reset').onclick=fresh
+el('answer').oninput=()=>el('result').textContent=''
+el('check').onclick=()=>el('result').textContent=el('answer').value.trim().toUpperCase()===expected?'Values match. Check the recall tool output to confirm the source.':'No match. Check the first save and the disk connected to each agent.'
+for(const btn of document.querySelectorAll('[data-copy]'))btn.onclick=async()=>{
+ const node=el(btn.dataset.copy)
+ try{await navigator.clipboard.writeText(node.textContent);const label=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=label,1300)}
+ catch{const range=document.createRange();range.selectNodeContents(node);const s=getSelection();s.removeAllRanges();s.addRange(range);btn.textContent='Text selected. Copy manually.'}
+}
+choose();fresh()
+</script></body></html>
