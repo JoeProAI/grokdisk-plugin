@@ -2,6 +2,12 @@
 
 Share text, files, images, and timestamped video across your agents. Keep using each agent's own memory and quietly save lasting facts to grokdisk when Auto-remember is On.
 
+## Start here
+
+[Connect Codex, Claude Code, VS Code or Cursor](CONNECT.md) · [Request a personal invite](mailto:joe@joepro.ai?subject=GrokDisk%20invite%20request) · [My disk](https://grokdisk.com/me)
+
+Try a real handoff. Save a decision with one agent and ask a second one why you made it. Download this repository and open [connect.html](connect.html) locally to compare the answers using a fresh random check. The page never receives your credentials or connects to your account.
+
 ## Install in Cursor
 
 Once the plugin is listed, search for **grokdisk** in the Cursor Marketplace and install it. Until then, copy this directory to `~/.cursor/plugins/local/grokdisk` and reload Cursor. Official Cursor plugin submission is separate.
